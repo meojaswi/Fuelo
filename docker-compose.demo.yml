@@ -1,0 +1,8 @@
+# Demo override used by "start.ps1 -Demo".
+# The demo keeps PostgreSQL off the host and ignores backend/.env, so real
+# WhatsApp or Razorpay keys are never used with sample data.
+services:
+  postgres:
+    ports: !reset []
+  backend:
+    env_file: !reset []

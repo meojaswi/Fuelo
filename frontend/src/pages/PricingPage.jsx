@@ -147,7 +147,7 @@ export default function PricingPage() {
               return (
                 <div
                   key={plan.name}
-                  className={`relative animate-fade-up bg-white text-fuelo-ink [animation-delay:${380 + i * 80}ms] ${
+                  className={`relative flex animate-fade-up flex-col bg-white text-fuelo-ink [animation-delay:${380 + i * 80}ms] ${
                     plan.highlighted ? "sm:-translate-y-3 sm:shadow-2xl" : "shadow-lg"
                   }`}
                 >
@@ -168,8 +168,9 @@ export default function PricingPage() {
                     <p className="mt-1 font-mono text-xs text-slate-400">{plan.cap}</p>
                   </div>
 
-                  <div className="px-6 py-6">
-                    <ul className="space-y-3">
+                  <div className="flex flex-1 flex-col px-6 py-6">
+                    {/* mb-6 + flex-1 pins every card's button to the same baseline */}
+                    <ul className="mb-6 flex-1 space-y-3">
                       {plan.features.map((f) => (
                         <li key={f} className="flex items-start gap-2 text-sm text-slate-600">
                           <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-fuelo-coral" />
@@ -184,14 +185,14 @@ export default function PricingPage() {
                         disabled={busy || !user?.permissions?.includes("billing:manage")}
                         onClick={() => startCheckout(plan.name)}
                         aria-busy={busy || undefined}
-                        className="mt-6 min-h-11 w-full border border-fuelo-coral/40 px-2.5 py-1.5 text-sm font-medium text-fuelo-ink hover:bg-fuelo-coral/10 disabled:opacity-50"
+                        className="min-h-11 w-full border border-fuelo-coral/40 px-2.5 py-1.5 text-sm font-medium text-fuelo-ink hover:bg-fuelo-coral/10 disabled:opacity-50"
                       >
                         {busy ? "Starting checkout…" : `Choose ${plan.name}`}
                       </button>
                     ) : (
                       <Link
                         to="/signup"
-                        className="mt-6 flex min-h-11 w-full items-center justify-center border border-fuelo-coral/40 px-2.5 py-1.5 text-center text-sm font-medium text-fuelo-ink"
+                        className="flex min-h-11 w-full items-center justify-center border border-fuelo-coral/40 px-2.5 py-1.5 text-center text-sm font-medium text-fuelo-ink"
                       >
                         Get started
                       </Link>

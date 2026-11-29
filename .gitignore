@@ -126,3 +126,5 @@ backend/scripts/*
 !backend/scripts/seedPlans.js
 
 Data
+startup.md
+.env.demo
